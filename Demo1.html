@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Royal Bhoj — Restaurant & Hotel</title>
+<meta name="description" content="The Royal Bhoj — Fine dining and hospitality, serving guests since 2018. Book a table or a room today.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Favicon (placeholder gold monogram) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230B1F3A'/%3E%3Ctext x='50' y='66' font-size='55' font-family='Georgia,serif' fill='%23C9A227' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+
+<style>
+  :root{
+    --navy:#0B1F3A;
+    --navy-deep:#081428;
+    --gold:#C9A227;
+    --gold-light:#E8C766;
+    --cream:#F8F6F1;
+    --white:#FFFFFF;
+    --ink:#21201D;
+    --ink-soft:#5A5850;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+  }
+  h1,h2,h3,.font-display{
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    color:var(--navy);
+    margin:0;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .section{padding:88px 0;}
+  .section-alt{background:var(--cream);}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Poppins',sans-serif;
+    font-size:13px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold);
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);}
+  .divider{
+    width:64px;height:3px;background:var(--gold);
+    margin:20px 0 28px;border-radius:2px;
+  }
+  .divider.center{margin-left:auto;margin-right:auto;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px 30px;border-radius:4px;
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:15px;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    cursor:pointer;border:1.5px solid transparent;
+  }
+  .btn-gold{background:var(--gold);color:var(--navy-deep);}
+  .btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,162,39,.35);}
+  .btn-outline{border-color:rgba(255,255,255,.55);color:var(--white);}
+  .btn-outline:hover{background:rgba(255,255,255,.1);transform:translateY(-2px);}
+
+  /* Header */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(11,31,58,0.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(201,162,39,.25);
+  }
+  .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1180px;margin:0 auto;}
+  .logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:20px;color:var(--white);letter-spacing:.02em;}
+  .logo span{color:var(--gold);}
+  .nav-links{display:none;gap:32px;font-size:14px;font-weight:500;color:#DDE3EE;}
+  .nav-links a:hover{color:var(--gold);}
+  @media(min-width:900px){.nav-links{display:flex;}}
+  .nav-call{
+    display:none;
+    background:var(--gold);color:var(--navy-deep);
+    padding:10px 20px;border-radius:4px;font-weight:600;font-size:14px;font-family:'Poppins',sans-serif;
+  }
+  @media(min-width:900px){.nav-call{display:inline-flex;align-items:center;gap:8px;}}
+
+  /* Hero */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(201,162,39,.18) 0%, transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(201,162,39,.12) 0%, transparent 40%),
+      linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #0E2647 100%);
+    padding-top:110px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;opacity:.06;pointer-events:none;
+    background-image:
+      repeating-linear-gradient(45deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 26px);
+  }
+  .hero-media{
+    position:absolute;right:6%;top:50%;transform:translateY(-50%);
+    width:340px;height:430px;border:1.5px solid rgba(201,162,39,.4);border-radius:8px;
+    display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;
+    background:rgba(255,255,255,.03);
+  }
+  @media(min-width:1100px){.hero-media{display:flex;}}
+  .hero-media svg{width:46px;height:46px;stroke:var(--gold);opacity:.8;}
+  .hero-media span{font-family:'Poppins',sans-serif;font-size:13px;color:#C7CEDC;letter-spacing:.04em;text-align:center;padding:0 30px;}
+  .hero-inner{max-width:640px;padding:0 24px;}
+  .hero .eyebrow{color:var(--gold-light);}
+  .hero h1{
+    color:var(--white);font-size:clamp(34px,5vw,56px);line-height:1.12;letter-spacing:-.01em;
+  }
+  .hero p{color:#DDE3EE;font-size:17px;max-width:520px;margin-top:22px;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px;}
+  .hero-stats{display:flex;gap:36px;margin-top:56px;flex-wrap:wrap;}
+  .hero-stats div{color:var(--white);}
+  .hero-stats strong{display:block;font-family:'Poppins',sans-serif;font-size:26px;color:var(--gold-light);}
+  .hero-stats span{font-size:13px;color:#B9C2D4;}
+
+  /* fade-in on scroll */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  /* Trust bar */
+  .trust-bar{background:var(--navy);padding:36px 0;}
+  .trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;text-align:center;}
+  @media(min-width:768px){.trust-grid{grid-template-columns:repeat(4,1fr);}}
+  .trust-grid div strong{display:block;font-family:'Poppins',sans-serif;font-size:28px;color:var(--gold);}
+  .trust-grid div span{font-size:13px;color:#C7CEDC;letter-spacing:.03em;}
+
+  /* Section heading */
+  .sec-head{max-width:620px;margin-bottom:52px;}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .sec-head h2{font-size:clamp(28px,3.4vw,38px);}
+  .sec-head p{color:var(--ink-soft);margin-top:16px;font-size:16px;}
+
+  /* Services */
+  .grid-services{display:grid;grid-template-columns:1fr;gap:24px;}
+  @media(min-width:640px){.grid-services{grid-template-columns:1fr 1fr;}}
+  @media(min-width:980px){.grid-services{grid-template-columns:repeat(4,1fr);}}
+  .service-card{
+    background:var(--white);border:1px solid #E8E4D8;border-radius:8px;padding:32px 26px;
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .service-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,31,58,.1);border-color:var(--gold);}
+  .service-icon{
+    width:52px;height:52px;border-radius:50%;background:var(--navy);
+    display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+  }
+  .service-icon svg{width:24px;height:24px;stroke:var(--gold);}
+  .service-card h3{font-size:18px;margin-bottom:10px;}
+  .service-card p{font-size:14.5px;color:var(--ink-soft);}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center;}
+  @media(min-width:900px){.about-grid{grid-template-columns:0.85fr 1fr;}}
+  .about-photo{position:relative;}
+  .about-photo img{border-radius:8px;width:100%;object-fit:cover;aspect-ratio:4/5;}
+  .img-placeholder{
+    width:100%;aspect-ratio:4/5;border-radius:8px;
+    background:linear-gradient(150deg, var(--navy) 0%, #163258 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    border:1px solid rgba(201,162,39,.35);
+  }
+  .img-placeholder svg{width:38px;height:38px;stroke:var(--gold);opacity:.85;}
+  .img-placeholder span{font-family:'Poppins',sans-serif;font-size:12.5px;color:#C7CEDC;text-align:center;padding:0 20px;letter-spacing:.02em;}
+  .about-badge{
+    position:absolute;bottom:-22px;right:-22px;background:var(--navy);color:var(--white);
+    padding:20px 26px;border-radius:8px;border:1px solid var(--gold);
+    font-family:'Poppins',sans-serif;text-align:center;
+  }
+  .about-badge strong{display:block;font-size:30px;color:var(--gold);}
+  .about-badge span{font-size:12px;letter-spacing:.05em;color:#C7CEDC;}
+  .about-text p{color:var(--ink-soft);margin-top:16px;font-size:15.5px;}
+  .about-signature{margin-top:26px;font-family:'Poppins',sans-serif;font-weight:600;color:var(--navy);}
+  .about-signature span{display:block;font-size:13px;font-weight:400;color:var(--ink-soft);font-family:'Inter',sans-serif;}
+
+  /* Gallery */
+  .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  @media(min-width:768px){.gallery-grid{grid-template-columns:repeat(4,1fr);}}
+  .gallery-grid img{border-radius:8px;aspect-ratio:1/1;object-fit:cover;transition:transform .4s ease;}
+  .gallery-grid a{overflow:hidden;border-radius:8px;display:block;}
+  .gallery-grid a:hover img{transform:scale(1.06);}
+  .gallery-tile{
+    aspect-ratio:1/1;border-radius:8px;overflow:hidden;
+    background:linear-gradient(150deg, var(--cream) 0%, #EFE9D8 100%);
+    border:1px solid #E0D9C4;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .gallery-tile:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,31,58,.12);}
+  .gallery-tile svg{width:30px;height:30px;stroke:var(--navy);opacity:.7;}
+  .gallery-tile span{font-family:'Poppins',sans-serif;font-size:12px;color:var(--ink-soft);text-align:center;padding:0 14px;font-weight:600;}
+
+  /* Testimonials */
+  .test-grid{display:grid;grid-template-columns:1fr;gap:24px;}
+  @media(min-width:768px){.test-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(min-width:1100px){.test-grid{grid-template-columns:repeat(3,1fr);}}
+  .test-card{background:var(--white);border:1px solid #E8E4D8;border-radius:8px;padding:28px;}
+  .stars{color:var(--gold);font-size:15px;letter-spacing:2px;margin-bottom:14px;}
+  .test-card p{font-size:14.5px;color:var(--ink-soft);}
+  .test-person{display:flex;align-items:center;gap:12px;margin-top:20px;}
+  .test-person img{width:42px;height:42px;border-radius:50%;object-fit:cover;}
+  .avatar-initials{
+    width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;
+    font-weight:700;font-size:14px;flex-shrink:0;
+  }
+  .test-person strong{display:block;font-size:14px;color:var(--navy);}
+  .test-person span{font-size:12.5px;color:var(--ink-soft);}
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid #E8E4D8;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:22px 0;display:flex;justify-content:space-between;align-items:center;
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:16px;color:var(--navy);
+  }
+  .faq-q .plus{color:var(--gold);font-size:20px;transition:transform .3s ease;flex-shrink:0;margin-left:16px;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .faq-a p{padding-bottom:22px;color:var(--ink-soft);font-size:14.5px;max-width:640px;}
+
+  /* Contact */
+  .contact-section{background:var(--navy);color:var(--white);}
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:44px;}
+  @media(min-width:900px){.contact-grid{grid-template-columns:1fr 1fr;}}
+  .contact-card{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px;}
+  .contact-card .ic{
+    width:44px;height:44px;border-radius:50%;background:rgba(201,162,39,.15);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .contact-card .ic svg{width:20px;height:20px;stroke:var(--gold);}
+  .contact-card strong{display:block;font-family:'Poppins',sans-serif;font-size:15px;}
+  .contact-card span, .contact-card a{font-size:14px;color:#C7CEDC;}
+  .form-box{background:var(--white);border-radius:8px;padding:32px;color:var(--ink);}
+  .form-box input, .form-box textarea{
+    width:100%;padding:12px 14px;border:1px solid #DDD8C8;border-radius:5px;
+    font-family:'Inter',sans-serif;font-size:14px;margin-bottom:14px;background:var(--cream);
+  }
+  .form-box label{font-size:12.5px;font-weight:600;color:var(--navy);display:block;margin-bottom:6px;}
+  .map-embed{border-radius:8px;overflow:hidden;margin-top:24px;border:1px solid rgba(201,162,39,.3);}
+
+  footer{background:var(--navy-deep);color:#9AA5BB;padding:32px 0;text-align:center;font-size:13px;}
+  footer strong{color:var(--gold);}
+
+  /* Floating WhatsApp */
+  .float-wa{
+    position:fixed;bottom:24px;right:24px;z-index:60;
+    width:58px;height:58px;border-radius:50%;background:#25D366;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 22px rgba(0,0,0,.28);
+    animation:pulse 2.4s infinite;
+  }
+  .float-wa svg{width:30px;height:30px;fill:#fff;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,.5);}
+    70%{box-shadow:0 0 0 14px rgba(37,211,102,0);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+  }
+
+  /* Sticky mobile call bar */
+  .sticky-call{
+    position:fixed;bottom:0;left:0;right:0;z-index:55;
+    background:var(--navy);border-top:1px solid var(--gold);
+    display:flex;padding:10px 16px;gap:10px;
+  }
+  @media(min-width:768px){.sticky-call{display:none;}}
+  .sticky-call a{
+    flex:1;text-align:center;padding:12px 0;border-radius:5px;
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;
+  }
+  .sticky-call .call{background:var(--gold);color:var(--navy-deep);}
+  .sticky-call .book{border:1px solid var(--gold);color:var(--gold-light);}
+  @media(min-width:768px){body{padding-bottom:0;}}
+  body{padding-bottom:70px;}
+  @media(min-width:768px){body{padding-bottom:0;}}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="nav-wrap">
+    <div class="logo">The Royal <span>Bhoj</span></div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="tel:+919876543210" class="nav-call">📞 +91 98765 43210</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner reveal is-visible">
+    <div class="eyebrow">Fine Dining &amp; Hospitality</div>
+    <h1>Serving Guests With Warmth & Excellence Since 2018</h1>
+    <p>A family-run restaurant and hotel where authentic flavours, comfortable stays, and genuine hospitality come together — right in the heart of the city.</p>
+    <div class="hero-ctas">
+      <a href="tel:+919876543210" class="btn btn-gold">📞 Call Now</a>
+      <a href="#contact" class="btn btn-outline">Book a Table</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>7+</strong><span>Years of Service</span></div>
+      <div><strong>15,000+</strong><span>Guests Served</span></div>
+      <div><strong>4.8★</strong><span>Google Rating</span></div>
+    </div>
+  </div>
+  <div class="hero-media">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+    <span>Add your restaurant photo or video here</span>
+  </div>
+</section>
+
+<!-- Trust bar -->
+<div class="trust-bar">
+  <div class="container trust-grid">
+    <div><strong>4.8 / 5</strong><span>200+ Google Reviews</span></div>
+    <div><strong>7+ Yrs</strong><span>In Business Since 2018</span></div>
+    <div><strong>30+</strong><span>Events Hosted</span></div>
+    <div><strong>12</strong><span>Rooms Available</span></div>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">What We Offer</div>
+      <h2>Everything For a Perfect Stay & Meal</h2>
+      <p>From a quiet family dinner to a full wedding celebration, we take care of the details so you don't have to.</p>
+    </div>
+    <div class="grid-services">
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 3v7a3 3 0 0 0 6 0V3M9 10v11M17 3v18M17 3c2 0 3 2 3 5s-1 5-3 5"/></svg></div>
+        <h3>Dine-In Restaurant</h3>
+        <p>A full multi-cuisine menu prepared fresh daily, served in a warm, welcoming dining hall.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div>
+        <h3>Room Booking</h3>
+        <p>Clean, comfortable rooms with modern amenities for both short stays and longer visits.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7M4 14V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7"/></svg></div>
+        <h3>Events & Banquets</h3>
+        <p>Birthdays, receptions, and corporate get-togethers hosted with custom menus and decor.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg></div>
+        <h3>Home Delivery & Catering</h3>
+        <p>Order our signature dishes for home, office, or bulk catering for any occasion.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section section-alt" id="about">
+  <div class="container about-grid">
+    <div class="about-photo reveal">
+      <div class="img-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        <span>Add owner's photo here</span>
+      </div>
+      <div class="about-badge"><strong>2018</strong><span>Est. Year</span></div>
+    </div>
+    <div class="about-text reveal">
+      <div class="eyebrow">Our Story</div>
+      <h2>Built On Family Recipes & Honest Hospitality</h2>
+      <p>What started as a small 20-seat dining room in 2018 has grown into a full restaurant and hotel — but the kitchen still runs on the same recipes passed down through the family, and every guest is still greeted like they're walking into our home.</p>
+      <p>We believe great hospitality isn't about the fanciest decor — it's about remembering how you take your chai, and making sure your room is ready before you even ask.</p>
+      <div class="about-signature">Rajesh Kumar Verma<span>Founder & Head Chef</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="sec-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <div class="eyebrow" style="justify-content:center;">Take A Look Inside</div>
+      <h2>Our Space</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/></svg>
+        <span>Dining Hall Photo</span>
+      </div>
+      <div class="gallery-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+        <span>Signature Dish Photo</span>
+      </div>
+      <div class="gallery-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1
